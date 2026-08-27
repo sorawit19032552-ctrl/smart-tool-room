@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ห้องเครื่องมืออัจฉริยะ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Noto Sans Thai",sans-serif;background:#f3faf5;color:#173b2a}
+header{background:linear-gradient(135deg,#16834a,#35b86f);color:white;padding:28px 20px;text-align:center}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0;opacity:.9}
+.container{max-width:1000px;margin:auto;padding:25px 18px}
+.search{width:100%;padding:14px 18px;border:2px solid #c7e8d3;border-radius:14px;font-size:16px;outline:none;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 18px rgba(24,100,55,.10);border:1px solid #d9eee0}
+.icon{font-size:42px}
+.card h2{margin:10px 0 8px;font-size:21px}
+.card p{line-height:1.6;color:#527060}
+button{background:#16834a;color:white;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px}
+button:hover{background:#0f6d3d}
+.status{display:inline-block;background:#dff5e7;color:#16834a;padding:5px 10px;border-radius:20px;font-size:13px;margin:8px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);padding:20px;overflow:auto}
+.box{max-width:700px;margin:50px auto;background:white;border-radius:20px;padding:25px}
+.box h2{color:#16834a}
+.box h3{margin-bottom:6px}
+.box li{margin:8px 0;line-height:1.5}
+.close{float:right;background:#e8f5ec;color:#16834a}
+footer{text-align:center;padding:25px;color:#678575}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ห้องเครื่องมืออัจฉริยะ</h1>
+  <p>สแกน QR Code เพื่อเข้าถึงข้อมูลเครื่องมือได้อย่างรวดเร็ว</p>
+</header>
+
+<div class="container">
+  <input id="search" class="search" placeholder="🔍 ค้นหาชื่อเครื่องมือ..." oninput="searchTools()">
+
+  <div id="tools" class="grid">
+    <div class="card" data-name="มีดกลึง">
+      <div class="icon">🔪</div>
+      <h2>มีดกลึง</h2>
+      <span class="status">● พร้อมใช้งาน</span>
+      <p>เครื่องมือตัดที่ใช้กับเครื่องกลึงสำหรับขึ้นรูปชิ้นงาน</p>
+      <button onclick="showTool(0)">ดูรายละเอียด</button>
+    </div>
+
+    <div class="card" data-name="เหล็กตอกนำศูนย์">
+      <div class="icon">🔩</div>
+      <h2>เหล็กตอกนำศูนย์</h2>
+      <span class="status">● พร้อมใช้งาน</span>
+      <p>ใช้ทำรอยบุ๋มเพื่อกำหนดตำแหน่งก่อนการเจาะ</p>
+      <button onclick="showTool(1)">ดูรายละเอียด</button>
+    </div>
+
+    <div class="card" data-name="แว่นตานิรภัย">
+      <div class="icon">🥽</div>
+      <h2>แว่นตานิรภัย</h2>
+      <span class="status">● พร้อมใช้งาน</span>
+      <p>อุปกรณ์ป้องกันดวงตาจากเศษวัสดุและฝุ่นจากงานช่าง</p>
+      <button onclick="showTool(2)">ดูรายละเอียด</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="box">
+    <button class="close" onclick="closeTool()">ปิด</button>
+    <div id="detail"></div>
+  </div>
+</div>
+
+<footer>Smart Tool Room • ห้องเครื่องมืออัจฉริยะ</footer>
+
+<script>
+const tools=[
+{
+name:"มีดกลึง",
+use:"ใช้สำหรับตัดและขึ้นรูปชิ้นงานบนเครื่องกลึง โดยเลือกชนิดมีดให้เหมาะกับวัสดุและลักษณะงาน",
+how:["ตรวจสอบคมมีดและสภาพมีดก่อนใช้งาน","ยึดมีดเข้ากับชุดจับมีดให้แน่นและจัดตำแหน่งให้เหมาะสม","ตั้งความเร็วรอบและอัตราป้อนให้เหมาะกับวัสดุ","เริ่มเครื่องและป้อนมีดเข้าหาชิ้นงานอย่างควบคุม"],
+care:["เช็ดทำความสะอาดหลังใช้งาน","เก็บในที่แห้งและป้องกันการกระแทก","ตรวจสอบคมมีดและเปลี่ยนเมื่อสึกหรือเสียหาย"]
+},
+{
+name:"เหล็กตอกนำศูนย์",
+use:"ใช้สร้างรอยนำศูนย์บนชิ้นงาน เพื่อช่วยให้ดอกสว่านเริ่มเจาะตรงตำแหน่ง",
+how:["กำหนดตำแหน่งที่ต้องการเจาะ","วางปลายเหล็กตอกตรงตำแหน่ง","ใช้ค้อนเคาะด้านหัวอย่างเหมาะสมเพื่อสร้างรอยนำศูนย์"],
+care:["เช็ดคราบน้ำมันและสิ่งสกปรกออก","เก็บให้เป็นระเบียบและไม่ให้ปลายกระแทกกับของแข็ง","ตรวจสอบปลายตอกและหัวตอกก่อนใช้งาน"]
+},
+{
+name:"แว่นตานิรภัย",
+use:"ใช้ป้องกันดวงตาจากเศษโลหะ ฝุ่น หรืออนุภาคที่อาจเกิดขึ้นระหว่างงานช่าง",
+how:["ตรวจสอบเลนส์และกรอบแว่นก่อนสวม","สวมแว่นให้กระชับและมองเห็นได้ชัด","ใช้งานตลอดช่วงที่มีความเสี่ยงต่อดวงตา"],
+care:["เช็ดเลนส์ด้วยผ้านุ่ม","หลีกเลี่ยงการใช้วัสดุหยาบขัดเลนส์","เก็บในกล่องหรือบริเวณที่ป้องกันการขีดข่วน"]
+}
+];
+
+function showTool(i){
+ const t=tools[i];
+ document.getElementById("detail").innerHTML=
+ `<h2>🔧 ${t.name}</h2>
+ <h3>ใช้สำหรับ</h3><p>${t.use}</p>
+ <h3>วิธีการใช้งาน</h3><ul>${t.how.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <h3>วิธีการดูแลรักษา</h3><ul>${t.care.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <h3>สถานะ</h3><span class="status">● พร้อมใช้งาน</span>`;
+ document.getElementById("modal").style.display="block";
+}
+function closeTool(){document.getElementById("modal").style.display="none"}
+function searchTools(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".card").forEach(c=>{
+   c.style.display=c.dataset.name.toLowerCase().includes(q)?"block":"none";
+ });
+}
+</script>
+</body>
+</html>
